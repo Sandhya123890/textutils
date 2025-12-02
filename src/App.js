@@ -1,10 +1,10 @@
 import { useState } from "react";
 import "./App.css";
-import About from "./components/About";
+//import About from "./components/About";
 import Navbar from "./components/Navbar";
 import TextForm from "./components/TextForm";
 import Alerts from "./components/Alerts";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+//import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function App() {
   const [mode, setMode] = useState("light");
@@ -36,11 +36,16 @@ function App() {
 
   return (
     <>
-    <Router>
+   {/* <Router> */}
       <Navbar title="TextUtils" mode={mode} toggleMode={toggleMode} />
       <Alerts alert={alert} />
       <div className="container my-3">
-         <Routes>
+        <TextForm
+                  showAlert={showAlert}
+                  heading="Enter the text to analyze below"
+                  mode={mode}
+                />
+        {/* <Routes>
             <Route path="/about" element={<About />} />
 
             <Route
@@ -53,9 +58,9 @@ function App() {
                 />
               }
             />
-          </Routes>
+          </Routes>*/}
       </div>
-      </Router>
+      {/*</Router>*/}
     </>
   );
 }
